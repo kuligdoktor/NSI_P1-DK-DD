@@ -1,0 +1,24 @@
+# Srodowisko i narzedzia
+env/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Wyniki testow i pokrycia
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+coverage/
+
+# Artefakty generowane przy uruchomieniu pomiarow
+# (wyniki_p5.txt i wykresy/ sa dolaczane do raportu, wiec nie sa ignorowane)
+awarie.jsonl
+wyniki_statyczne.txt
+
+# Edytory i system
+.vs/
+.idea/
+.vscode/
+Thumbs.db

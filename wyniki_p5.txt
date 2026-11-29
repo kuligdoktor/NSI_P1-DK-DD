@@ -1,0 +1,50 @@
+BLOK P5 - RAPORT POMIAROW
+==============================================================================
+
+------------------------------------------------------------------------------
+1. WZORCE ODPORNOSCI - PRZELEW ZEWNETRZNY
+------------------------------------------------------------------------------
+Scenariusz A: procesor zawodny w 30% (domyslna konfiguracja SUT).
+Awaryjnosc procesora: 30%, liczba transakcji: 60, ziarno: 2026
+
+Strategia         Sukcesy  Porazki  Odrzucone  Wywolania  Skutecznosc  Czas [s]
+naiwny                 44       16          0         60        73.3%    0.0080
+retry                  59        1          0         77        98.3%    0.0409
+retry+breaker          59        1          0         77        98.3%    0.0411
+
+Retry podniosl skutecznosc z 73.3% do 98.3% kosztem 17 dodatkowych wywolan procesora.
+
+Scenariusz B: procesor trwale niedostepny (awaryjnosc 100%).
+Awaryjnosc procesora: 100%, liczba transakcji: 60, ziarno: 2026
+
+Strategia         Sukcesy  Porazki  Odrzucone  Wywolania  Skutecznosc  Czas [s]
+naiwny                  0       60          0         60         0.0%    0.0517
+retry                   0       60          0        180         0.0%    0.3669
+retry+breaker           0        3         57          9         0.0%    0.0176
+
+Bez bezpiecznika kazda transakcja generuje pelny zestaw ponowien: 180 wywolan procesora zamiast 60, czyli retry bez bezpiecznika zwielokrotnia obciazenie niedostepnej zaleznosci.
+Bezpiecznik odrzucil 57 transakcji bez wywolywania procesora (lacznie 9 wywolan zamiast 180), skracajac czas reakcji na awarie.
+
+------------------------------------------------------------------------------
+2. MODELE WZROSTU NIEZAWODNOSCI
+------------------------------------------------------------------------------
+Liczba usterek w historii: 130, ostatnia awaria po 204.33 h pracy
+
+Jelinski-Moranda (model skonczonej liczby usterek):
+  N (estymowana liczba usterek) = 134
+  phi (intensywnosc na usterke) = 0.016953 1/h
+  oczekiwane pozostale usterki   = 4
+  lambda po ostatniej awarii    = 0.067813 1/h
+  MTBF                          = 14.75 h
+  log-wiarygodnosc              = -137.55
+
+Goel-Okumoto (niejednorodny proces Poissona):
+  a (oczekiwana liczba usterek) = 134.34
+  b (tempo wzrostu)             = 0.016803 1/h
+  oczekiwane pozostale usterki  = 4.34
+  lambda po ostatniej awarii    = 0.072865 1/h
+  MTBF                          = 13.72 h
+  log-wiarygodnosc              = -139.28
+
+Lepsze dopasowanie (wieksza log-wiarygodnosc, oba modele maja po 2 parametry): Jelinski-Moranda.
+Wykres zapisano w pliku: wykresy\modele_wzrostu_niezawodnosci.png

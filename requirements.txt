@@ -1,0 +1,20 @@
+# Zaleznosci projektu NSI - Zespol D (bloki P1-P5)
+# Instalacja:  python -m pip install -r requirements.txt
+
+# Testy jednostkowe i pokrycie kodu
+pytest>=8.0
+pytest-cov>=5.0
+coverage>=7.0
+
+# Testy mutacyjne (wymagaja Pythona >= 3.11)
+pytest-gremlins>=1.0; python_version >= "3.11"
+
+# Analiza statyczna i metryki (NSI5.py, NSI6.py)
+radon>=6.0
+pylint>=3.0
+flake8>=7.0
+
+# Modele wzrostu niezawodnosci i wykresy (NSI7.py)
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
