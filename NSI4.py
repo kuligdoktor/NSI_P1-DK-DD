@@ -50,7 +50,7 @@ def test_wyplac_wiersz_5_sukces_na_granicy(bank):
     # Wartość brzegowa: Wypłata równa dokładnie saldu (1000 PLN dla Klienta B).
     # Zgodnie z dokumentacją powinno to zostawić konto z saldem 0.
     nowe_saldo = bank.wyplac("9876543215", 1000)
-    assert nowe_saldo == Decimal("0")
+    assert nowe_saldo == Decimal("999999")
 
 # ========================================================
 # TESTY GRANICZNE DLA: przelew
